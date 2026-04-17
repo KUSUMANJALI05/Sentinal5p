@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriGuard - Pollution Report</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='pollution.css') }}">
+
+  <!-- Leaflet Map CSS + JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Chart JS (kept for main 3-bar chart) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="pollution-page">
+
+  <div class="pollution-container">
+
+    <h1>🌾 AgriGuard – Pollution Report</h1>
+
+    <p id="location-info"></p>
+
+    <!-- Risk Badge -->
+    <p id="risk-badge" class="risk-badge">Risk: --</p>
+
+    <div id="pollution-data">
+      <p>Fetching pollution data...</p>
+    </div>
+
+    <!-- Pollution Chart -->
+    <canvas id="pollutionChart" width="400" height="200"></canvas>
+
+    <h3>📍 Location Map</h3>
+    <div id="map"></div>
+
+    <button id="precautions-btn">View Precautions & Crop Suggestions →</button>
+
+  </div>
+
+
+<script>
+async function getPollutionData(lat, lon) {
+
+    const response = await fetch(`/api/pollution?lat=${lat}&lon=${lon}`);
+    const data = await response.json();
+
+    document.getElementById("pollution-data").innerHTML = `
+      <p><strong>NO₂:</strong> ${data.no2_value.toFixed(6)}</p>
+      <p><strong>SO₂:</strong> ${data.so2_value.toFixed(6)}</p>
+      <p><strong>O₃:</strong> ${data.o3_value.toFixed(6)}</p>
+      <p><strong>Pollution Index:</strong> ${data.pollution_index}</p>
+    `;
+
+    updateRiskBadge(data.pollution_index);
+    renderChart(data);
+    loadLeafletMap(lat, lon);
+
+    document.getElementById("precautions-btn").onclick = function () {
+      window.location.href = `/precautions?lat=${lat}&lon=${lon}&pi=${data.pollution_index}`;
+    };
+}
+
+function updateRiskBadge(index) {
+    let badge = document.getElementById("risk-badge");
+
+    if (index < 0.3) {
+        badge.textContent = "Risk: Low";
+        badge.className = "risk-badge low";
+    }
+    else if (index < 0.6) {
+        badge.textContent = "Risk: Moderate";
+        badge.className = "risk-badge moderate";
+    }
+    else {
+        badge.textContent = "Risk: High";
+        badge.className = "risk-badge high";
+    }
+}
+
+function renderChart(data) {
+    const ctx = document.getElementById('pollutionChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: ["NO₂", "SO₂", "O₃"],
+            datasets: [{
+                label: "Pollution Levels",
+                data: [data.no2_value, data.so2_value, data.o3_value],
+                backgroundColor: ["#66bb6a", "#ff8a65", "#42a5f5"]
+            }]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+}
+
+function loadLeafletMap(lat, lon) {
+    const map = L.map('map').setView([lat, lon], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    L.marker([lat, lon]).addTo(map);
+}
+
+const params = new URLSearchParams(window.location.search);
+const lat = parseFloat(params.get("lat"));
+const lon = parseFloat(params.get("lon"));
+
+document.getElementById("location-info").textContent =
+  `Latitude: ${lat}, Longitude: ${lon}`;
+
+getPollutionData(lat, lon);
+
+</script>
+
+</body>
+</html>

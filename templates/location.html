@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriGuard - Location Access</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='location.css') }}">
+</head>
+
+<body class="location-page">
+  <div class="location-container">
+    <h1>AgriGuard</h1>
+    <p>Allow location access to analyze air pollution in your area.</p>
+
+    <button onclick="getLocation()">📍 Detect My Location</button>
+    <p id="coords"></p>
+
+    <div class="map-container" id="map"></div>
+
+    <!-- Submit button -->
+    <button id="submitBtn" style="display:none; margin-top:20px;">Submit</button>
+  </div>
+
+<script>
+let latitude, longitude;
+
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition, showError);
+  } else {
+    document.getElementById("coords").innerHTML =
+      "Geolocation is not supported by this browser.";
+  }
+}
+
+function showPosition(position) {
+  latitude = position.coords.latitude;
+  longitude = position.coords.longitude;
+
+  document.getElementById("coords").innerHTML =
+    `Latitude: ${latitude.toFixed(4)}, Longitude: ${longitude.toFixed(4)}`;
+
+  document.getElementById("map").innerHTML =
+    `<img src="https://maps.googleapis.com/maps/api/staticmap?center=${latitude},${longitude}&zoom=14&size=600x400&markers=color:red%7C${latitude},${longitude}&key=YOUR_GOOGLE_MAPS_KEY" />`;
+
+  document.getElementById("submitBtn").style.display = "inline-block";
+}
+
+function showError(error) {
+  switch (error.code) {
+    case error.PERMISSION_DENIED:
+      alert("You denied the request for Geolocation.");
+      break;
+    case error.POSITION_UNAVAILABLE:
+      alert("Location information unavailable.");
+      break;
+    case error.TIMEOUT:
+      alert("Location request timed out.");
+      break;
+    case error.UNKNOWN_ERROR:
+      alert("Unknown error occurred.");
+      break;
+  }
+}
+
+document.getElementById("submitBtn").onclick = function () {
+  window.location.href = `/pollution?lat=${latitude}&lon=${longitude}`;
+};
+</script>
+
+</body>
+</html>

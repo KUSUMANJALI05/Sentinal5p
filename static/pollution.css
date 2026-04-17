@@ -1,0 +1,166 @@
+/* -----------------------------------------
+   BEAUTIFUL SUNRISE BACKGROUND
+--------------------------------------------*/
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+
+  background: linear-gradient(
+      135deg,
+      #f8ffd7 0%,   
+      #d7ffe7 40%,  
+      #d7f0ff 80%   
+  );
+
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+
+/* -----------------------------------------
+   MAIN CONTAINER (Glass + Border)
+--------------------------------------------*/
+.pollution-container {
+  width: 80%;
+  max-width: 900px;
+
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 25px;
+
+  padding: 40px;
+  margin-top: 40px;
+
+  box-shadow:
+      0 12px 24px rgba(0, 0, 0, 0.10),
+      0 8px 16px rgba(0, 0, 0, 0.05);
+
+  border-top: 6px solid #4caf50;
+  border-bottom: 6px solid #4caf50;
+
+  animation: fadeUp 0.6s ease-out;
+  backdrop-filter: blur(12px);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0px); }
+}
+
+
+/* -----------------------------------------
+   TEXT STYLING
+--------------------------------------------*/
+h1 {
+  text-align: center;
+  font-size: 34px;
+  color: #0d614c;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+#location-info {
+  text-align: center;
+  font-size: 18px;
+  color: #333;
+}
+
+#pollution-data p {
+  text-align: center;
+  font-size: 18px;
+  margin: 6px 0;
+}
+
+#pollution-data strong {
+  color: #008c6a;
+}
+
+
+/* -----------------------------------------
+   RISK BADGE
+--------------------------------------------*/
+.risk-badge {
+  text-align: center;
+  margin: 10px auto 15px;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.risk-badge.low {
+  background: #d4ffd8;
+  color: #1e8c3f;
+  border: 2px solid #1e8c3f;
+}
+
+.risk-badge.moderate {
+  background: #fff7d1;
+  color: #b98f00;
+  border: 2px solid #b98f00;
+}
+
+.risk-badge.high {
+  background: #ffdddd;
+  color: #d40000;
+  border: 2px solid #d40000;
+}
+
+
+/* -----------------------------------------
+   BUTTON
+--------------------------------------------*/
+#precautions-btn {
+  display: block;
+  margin: 30px auto 0;
+  padding: 13px 25px;
+
+  background: linear-gradient(90deg, #43c67f, #2f9e67);
+  color: white;
+
+  font-size: 17px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+
+  transition: 0.35s ease;
+}
+
+#precautions-btn:hover {
+  background: linear-gradient(90deg, #2b7e53, #1f5d3b);
+  transform: scale(1.07);
+}
+
+
+/* -----------------------------------------
+   MAP BOX
+--------------------------------------------*/
+#map {
+  width: 100%;
+  height: 300px;
+  border-radius: 15px;
+  margin-top: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .pollution-container {
+    width: 92%;
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  #pollution-data p {
+    font-size: 16px;
+  }
+}

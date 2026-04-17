@@ -1,0 +1,89 @@
+/* ===== General Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== Page Background ===== */
+body.location-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+   background-image: url("https://img.freepik.com/free-photo/top-view-map-blue-background_23-2148786160.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Optional overlay for readability */
+  background-blend-mode: overlay;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Main Container ===== */
+.location-container {
+  background: rgba(0, 55, 60, 0.407);
+  padding: 40px 50px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease-in-out;
+}
+
+.location-container:hover {
+  transform: scale(1.02);
+}
+
+/* ===== Title ===== */
+.location-container h1 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.location-container h1::before {
+  content: "🌾";
+  font-size: 1.5rem;
+}
+
+/* ===== Text ===== */
+.location-container p {
+  font-size: 1.05rem;
+  opacity: 0.9;
+}
+
+/* ===== Button Styling ===== */
+button {
+  background-color: white;
+  color: #2e7d32;
+  font-weight: 600;
+  padding: 12px 30px;
+  border: 2px solid #2e7d32;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #2e7d32;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Coordinates Text ===== */
+#coords {
+  margin-top: 15px;
+  font-size: 1rem;
+  font-weight: 500;
+}

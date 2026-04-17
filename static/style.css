@@ -1,0 +1,84 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Body */
+body {
+  color: #333;
+  background-color: #f4f9f4;
+}
+
+/* Landing Page */
+.landing {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  /* 🌾 Background Image */
+  background-image: url("https://www.grantthornton.in/globalassets/1.-member-firms/india/new-homepage/media/1440x408px/1440x408px_hero_banner_shutterstock_1032011908.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Optional overlay for readability */
+  background-blend-mode: overlay;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.landing h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.landing p {
+  font-size: 1.3em;
+  opacity: 0.95;
+  max-width: 700px;
+  margin: 0 auto;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+.landing button {
+  margin-top: 30px;
+  padding: 14px 28px;
+  background-color: white;
+  color: #2e7d32;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.landing button:hover {
+  background-color: #c8e6c9;
+  transform: scale(1.05);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .landing h1 {
+    font-size: 2.3em;
+  }
+  .landing p {
+    font-size: 1em;
+    padding: 0 15px;
+  }
+  .landing button {
+    padding: 12px 20px;
+    font-size: 1em;
+  }
+}

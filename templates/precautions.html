@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriGuard — Smart Precautions</title>
+
+  <!-- Shared CSS file -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='precautions.css') }}">
+</head>
+
+<body>
+  <div class="precautions-wrap">
+
+    <!-- HEADER -->
+    <header class="precautions-header">
+      <div>
+        <h1>🌾 AgriGuard — Smart Precautions</h1>
+        <p id="loc-label">Detecting location...</p>
+      </div>
+
+      <div class="download-group">
+        <a class="download-btn" href="/mnt/data/NO2_Mean_Synthetic.tif" download>⬇ Download NO₂ TIFF</a>
+        <a class="download-btn" href="/mnt/data/SO2_Mean_Synthetic.tif" download>⬇ Download SO₂ TIFF</a>
+        <a class="download-btn" href="/mnt/data/O3_Mean_Synthetic.tif" download>⬇ Download O₃ TIFF</a>
+      </div>
+    </header>
+
+    <!-- TOP 3 CARDS GRID -->
+    <main class="cards-grid">
+
+      <!-- Pollution level card -->
+      <section class="card level-card">
+        <div class="card-icon green" id="level-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 21s4-6 9-6 9 6 9 6"></path>
+            <path d="M6 8c1.5-2 4-4 8-4"></path>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 id="level-title">Loading risk...</h3>
+          <p id="level-desc">Assessing pollution index and crop risk.</p>
+          <ul id="level-actions" class="action-list"></ul>
+        </div>
+      </section>
+
+      <!-- Gas-specific card -->
+      <section class="card gas-card">
+        <div class="card-icon orange">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2v6"></path>
+            <path d="M5 21h14"></path>
+            <path d="M8 8c1.5 0 2 2 4 2s2.5-2 4-2"></path>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 id="gas-title">Dominant Gas —</h3>
+          <p>Determining which pollutant is most significant at your location.</p>
+          <ul id="gas-actions" class="action-list"></ul>
+        </div>
+      </section>
+
+      <!-- Crop-specific card -->
+      <section class="card crop-card">
+        <div class="card-icon blue">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2v20"></path>
+            <path d="M5 12c4-2 6-2 11 0"></path>
+            <path d="M5 6c4-2 6-2 11 0"></path>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Top Recommended Crops</h3>
+          <p>These crops are scored for suitability at this location.</p>
+          <ul id="crop-list" class="crop-list"></ul>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Combined Precautions Section -->
+    <section class="details-section">
+      <h2>Combined Smart Precautions</h2>
+      <div id="precautions-cards" class="precautions-cards"></div>
+    </section>
+
+    <!-- PDF DOWNLOAD BUTTON -->
+    <div style="text-align:center; margin-top:25px;">
+      <button id="pdf-btn" class="download-btn">
+        ⬇ Download Full Report (PDF)
+      </button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="precautions-footer">
+      <button onclick="window.location.href='/'" class="back-btn">⬅ Back to Home</button>
+    </footer>
+
+  </div>
+
+<script>
+/* -----------------------------
+   Local Precaution Database
+------------------------------*/
+const PRECAUTIONS = {
+  "low": [
+    "Maintain routine irrigation schedules.",
+    "Continue normal fertilizer applications.",
+    "Monitor crop health weekly.",
+    "Keep the soil moist to reduce dust suspension.",
+    "Avoid unnecessary pesticide spraying."
+  ],
+  "moderate": [
+    "Irrigate early morning to reduce pollutant settling.",
+    "Avoid applying strong chemicals on leaves.",
+    "Increase monitoring during flowering and fruiting.",
+    "Add organic matter to improve resilience.",
+    "Use protective mulching to reduce exposure."
+  ],
+  "high": [
+    "Avoid pesticide/fertilizer spraying during high pollution.",
+    "Increase irrigation to wash pollutants from leaves.",
+    "Use foliar micronutrients (Zn, Mg, Fe).",
+    "Use pollution-tolerant varieties for next season.",
+    "Monitor leaves daily for necrosis/bleaching.",
+    "Provide shade nets during peak pollution hours."
+  ],
+  "gas_specific": {
+    "no2": [
+      "NO₂ reduces photosynthesis — irrigate to reduce leaf stress.",
+      "Avoid spraying urea or nitrogen fertilizers.",
+      "Apply potassium-rich fertilizers for leaf strength."
+    ],
+    "so2": [
+      "SO₂ causes leaf scorching — protect young seedlings.",
+      "Increase calcium-rich fertilizers.",
+      "Prefer sulfur-tolerant crop varieties."
+    ],
+    "o3": [
+      "Ozone damages leaves — avoid afternoon irrigation.",
+      "Use antioxidant foliar sprays like ascorbic acid.",
+      "Provide shade nets during peak ozone hours."
+    ]
+  },
+  "crop_specific": {
+    "rice": ["Maintain 3–5 cm water", "Avoid pesticide spraying early", "Apply silica fertilizer"],
+    "wheat": ["Avoid windy-hour irrigation", "Monitor ozone-induced yellowing", "Increase zinc application"],
+    "cotton": ["Spray Mg+K to reduce curling", "Do not spray insecticides", "Monitor boll development"],
+    "pulses": ["Provide micronutrients early", "Avoid heavy irrigation at flowering", "Use Rhizobium inoculants"],
+    "millet": ["Monitor weekly", "Avoid unnecessary pesticides", "Maintain moderate irrigation"],
+    "soybean": ["Avoid leaf-wetting irrigation", "Check for ozone spotting", "Use organic compost"]
+  }
+};
+
+function makeList(arr) { return arr.map(i => `<li>${i}</li>`).join(""); }
+
+function makeCard(title, list, color="") {
+  return `
+    <article class="p-card ${color}">
+      <h4>${title}</h4>
+      <ul>${makeList(list)}</ul>
+    </article>`;
+}
+
+/* -----------------------------
+   Load Data + Update UI
+------------------------------*/
+async function loadPrecautions() {
+  const params = new URLSearchParams(window.location.search);
+  const lat = params.get("lat");
+  const lon = params.get("lon");
+
+  document.getElementById("loc-label").textContent = `Location: Latitude ${lat}, Longitude ${lon}`;
+
+  const r = await fetch(`/api/pollution?lat=${lat}&lon=${lon}`);
+  const d = await r.json();
+
+  const pidx = d.pollution_index || 0;
+  const level = pidx <= 0.3 ? "low" : (pidx <= 0.6 ? "moderate" : "high");
+
+  const gas = (d.no2_value >= d.so2_value && d.no2_value >= d.o3_value) ? "no2"
+           : (d.so2_value >= d.no2_value && d.so2_value >= d.o3_value) ? "so2"
+           : "o3";
+
+  // Update main cards
+  document.getElementById("level-title").textContent = `${level.toUpperCase()} Pollution`;
+  document.getElementById("level-desc").textContent = `Pollution index: ${pidx}`;
+  document.getElementById("level-actions").innerHTML = makeList(PRECAUTIONS[level]);
+
+  document.getElementById("level-icon").className =
+    level === "low" ? "card-icon green" :
+    level === "moderate" ? "card-icon yellow" : "card-icon red";
+
+  document.getElementById("gas-title").textContent = `Dominant Gas — ${gas.toUpperCase()}`;
+  document.getElementById("gas-actions").innerHTML = makeList(PRECAUTIONS.gas_specific[gas]);
+
+  document.getElementById("crop-list").innerHTML = (d.recommended_crops || [])
+    .map(c => `<li><strong>${c.crop}</strong> — ${Math.round(c.score * 100)}%</li>`)
+    .join("");
+
+  // Build combined section
+  const cards = [];
+  cards.push(makeCard(`Level (${level.toUpperCase()}) Precautions`, PRECAUTIONS[level], level));
+  cards.push(makeCard(`${gas.toUpperCase()} Gas Precautions`, PRECAUTIONS.gas_specific[gas], "highlight"));
+
+  (d.recommended_crops || []).forEach(c => {
+    const items = PRECAUTIONS.crop_specific[c.crop.toLowerCase()] || [];
+    cards.push(makeCard(`${c.crop} — Crop Precautions`, items));
+  });
+
+  document.getElementById("precautions-cards").innerHTML = cards.join("");
+
+  // PDF DOWNLOAD
+  document.getElementById("pdf-btn").onclick = () => {
+    window.location.href = `/download_report?lat=${lat}&lon=${lon}`;
+  };
+}
+
+window.addEventListener("DOMContentLoaded", loadPrecautions);
+</script>
+
+</body>
+</html>

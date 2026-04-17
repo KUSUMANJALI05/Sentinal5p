@@ -1,0 +1,146 @@
+/* -----------------------------
+   Precautions Page — Sunrise Theme
+------------------------------*/
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg,#f8ffd7 0%, #d7ffe7 40%, #d7f0ff 80%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+/* main wrapper */
+.precautions-wrap {
+  width: 86%;
+  max-width: 1100px;
+  margin: 36px auto;
+  padding: 28px;
+  background: rgba(255,255,255,0.96);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.09);
+  border-top: 6px solid #4caf50;
+  border-bottom: 6px solid #4caf50;
+}
+
+/* header */
+.precautions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.precautions-header h1 {
+  margin: 0 0 6px 0;
+  font-size: 28px;
+  color: #0d614c;
+}
+.precautions-header p { margin: 0; color: #444; }
+
+.download-group {
+  display:flex;
+  gap:8px;
+}
+
+/* cards grid */
+.cards-grid {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* single card */
+.card {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:14px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(245,250,245,0.9));
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.03);
+}
+.card-icon {
+  width:56px; height:56px;
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+}
+.card-body h3 { margin:0 0 6px 0; font-size:18px; color:#0d614c; }
+.card-body p { margin:0 0 8px 0; color:#555; }
+.action-list { margin:0; padding-left:18px; color:#333; }
+
+/* icon color variants */
+.card-icon.green { background: linear-gradient(180deg,#e6f8ec,#dff5e5); color:#1e8c3f; }
+.card-icon.yellow { background: linear-gradient(180deg,#fff9e6,#fff4d6); color:#b98f00; }
+.card-icon.red { background: linear-gradient(180deg,#ffecec,#ffdede); color:#d40000; }
+.card-icon.orange { background: linear-gradient(180deg,#fff3ea,#ffe8d9); color:#e67e22; }
+.card-icon.blue { background: linear-gradient(180deg,#eef9ff,#e6f3ff); color:#2b8fd6; }
+
+/* crop list */
+.crop-list { margin:0; padding-left:18px; }
+
+/* combined precautions section */
+.details-section { margin-top:20px; }
+.details-section h2 { margin-bottom:12px; color:#0b5b46; }
+
+/* small precaution cards */
+.precautions-cards {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.p-card {
+  flex: 1 1 300px;
+  background: linear-gradient(180deg,#ffffff,#f8fff9);
+  border-radius:10px;
+  padding:12px 14px;
+  box-shadow: 0 8px 20px rgba(8,54,34,0.04);
+  border-left: 6px solid rgba(0,0,0,0.02);
+}
+.p-card.highlight { border-left-color: #f1c40f; }
+
+/* p-card headings & list */
+.p-card h4 { margin:0 0 8px 0; color:#0d614c; }
+.p-card ul { margin:0; padding-left:18px; color:#333; }
+
+/* footer */
+.precautions-footer { margin-top:22px; text-align:center; }
+.back-btn {
+  padding:10px 18px;
+  border-radius:10px;
+  background: linear-gradient(90deg,#43c67f,#2f9e67);
+  color:white; border:none; cursor:pointer; font-weight:700;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .download-group { flex-wrap:wrap; gap:6px; }
+  .precautions-cards { flex-direction:column; }
+  .p-card { flex-basis:100%; }
+}
+.download-btn {
+  display: inline-block;
+  margin: 6px;
+  padding: 10px 18px;
+  background: linear-gradient(90deg,#43c67f,#2f9e67);
+  color: white;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+  border: none;
+}
+
+.download-btn:hover {
+  background: linear-gradient(90deg,#2b7e53,#1f5d3b);
+  transform: scale(1.07);
+}
+
